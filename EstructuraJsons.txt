@@ -1,0 +1,12 @@
+{
+    "email": "asdf@gmalo.es",
+    "nombre": "maripili",
+    "apellidos": "pili pili",
+    "fechaNacimiento": "2021-10-10",
+    "password": "1234"
+}
+
+{
+    "mensajeIncidencia": "AAAAAAAAAAAAA",
+    "estado": "ABIERTA"
+}
