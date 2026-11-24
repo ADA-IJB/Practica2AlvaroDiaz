@@ -56,21 +56,6 @@ public class IncidenciaService {
         );
     }
 
-//    public Optional<IncidenciaResponse> update(Long id, Incidencia incidencia) {
-//        if (!incidenciasRepository.existsById(id)) {
-//            return Optional.empty();
-//        }
-//        incidencia.setId(id);
-//        incidenciasRepository.save(incidencia);
-//        return Optional.of(
-//                new IncidenciaResponse(
-//                        incidencia.getId(),
-//                        incidencia.getMensajeIncidencia(),
-//                        incidencia.getEstado(),
-//                        incidencia.getUsuario().getEmail()
-//                )
-//        );
-//    }
     public Optional<IncidenciaResponse> update(Long id, IncidenciaRequest incidencia) {
         Incidencia incidencia_original = incidenciasRepository.findById(id).orElseGet(null);
         if (incidencia_original == null) {
@@ -96,5 +81,11 @@ public class IncidenciaService {
         }
         incidenciasRepository.deleteById(id);
         return true;
+    }
+
+    public boolean esPropietario(Long id, String email) {
+        return incidenciasRepository.findById(id)
+                .map(incidencia -> incidencia.getUsuario().getEmail().equals(email))
+                .orElse(false);
     }
 }

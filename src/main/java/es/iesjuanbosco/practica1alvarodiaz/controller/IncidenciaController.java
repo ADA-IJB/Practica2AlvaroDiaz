@@ -5,6 +5,7 @@ import es.iesjuanbosco.practica1alvarodiaz.DTO.IncidenciaResponse;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Incidencia;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Usuario;
 import es.iesjuanbosco.practica1alvarodiaz.service.IncidenciaService;
+import es.iesjuanbosco.practica1alvarodiaz.service.UsuarioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -20,8 +21,8 @@ public class IncidenciaController {
     private final IncidenciaService incidenciaService;
     private final UsuarioController usuarioController;
 
-    public IncidenciaController(IncidenciaService usuarioService, UsuarioController usuarioController) {
-        this.incidenciaService = usuarioService;
+    public IncidenciaController(IncidenciaService incidenciaService, UsuarioController usuarioController) {
+        this.incidenciaService = incidenciaService;
         this.usuarioController = usuarioController;
     }
 
@@ -33,25 +34,12 @@ public class IncidenciaController {
     }
 
     //GET http://localhost:8080/materias/5
+    @PreAuthorize("hasAnyRole('ADMIN', 'TECNICO') or @incidenciaService.esPropietario(#id, authentication.name)")
     @GetMapping("/incidencias/{id}")
-    public ResponseEntity<IncidenciaResponse> findById(@PathVariable Long id, @AuthenticationPrincipal Jwt jwt) {
-        String email = jwt.getSubject();
-        Usuario usuario = usuarioController.findUsuarioPorEmail(email);
-
-        Optional<IncidenciaResponse> incidencia = incidenciaService.findById(id);
-
-        if (incidencia.isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        if (
-                (usuario.getRoles().contains("ADMIN") || usuario.getRoles().contains("TECNICO"))
-                || incidencia.get().getEmailUsuario().equals(email)
-        ) {
-            return incidencia
-                    .map(ResponseEntity::ok).get();
-        }
-        return ResponseEntity.status(403).build();
+    public ResponseEntity<IncidenciaResponse> findById(@PathVariable Long id) {
+        return incidenciaService.findById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     //POST http://localhost:8080/materias
