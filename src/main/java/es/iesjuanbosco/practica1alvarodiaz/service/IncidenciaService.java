@@ -30,10 +30,11 @@ public class IncidenciaService {
     }
 
     public Optional<IncidenciaResponse> findById(Long id) {
-        Incidencia incidencia = incidenciasRepository.findById(id).orElseGet(null);
-        if (incidencia == null) {
+        Optional<Incidencia> incidenciaOptional = incidenciasRepository.findById(id);
+        if (incidenciaOptional.isEmpty()) {
             return Optional.empty();
         }
+        Incidencia incidencia = incidenciaOptional.get();
         System.out.println(incidencia.getUsuario().getEmail());
         return Optional.of(
                 IncidenciaResponse.builder()

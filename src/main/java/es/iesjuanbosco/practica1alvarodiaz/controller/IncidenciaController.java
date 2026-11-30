@@ -6,6 +6,7 @@ import es.iesjuanbosco.practica1alvarodiaz.entity.Incidencia;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Usuario;
 import es.iesjuanbosco.practica1alvarodiaz.service.IncidenciaService;
 import es.iesjuanbosco.practica1alvarodiaz.service.UsuarioService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -44,7 +45,7 @@ public class IncidenciaController {
 
     //POST http://localhost:8080/materias
     @PostMapping("/incidencias")
-    public ResponseEntity<IncidenciaResponse> create(@RequestBody IncidenciaRequest incidencia, @AuthenticationPrincipal Jwt jwt) {
+    public ResponseEntity<IncidenciaResponse> create(@Valid @RequestBody IncidenciaRequest incidencia, @AuthenticationPrincipal Jwt jwt) {
         String email = jwt.getSubject();
         Usuario usuario = usuarioController.findUsuarioPorEmail(email);
         if (usuario == null) {
@@ -61,7 +62,7 @@ public class IncidenciaController {
 
     //PUT http://localhost:8080/materias/5
     @PutMapping("/incidencias/{id}")
-    public ResponseEntity<IncidenciaResponse> update(@PathVariable Long id, @RequestBody IncidenciaRequest incidencia) {
+    public ResponseEntity<IncidenciaResponse> update(@PathVariable Long id, @Valid @RequestBody IncidenciaRequest incidencia) {
         return incidenciaService.update(id, incidencia)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
