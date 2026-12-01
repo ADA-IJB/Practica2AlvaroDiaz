@@ -2,6 +2,7 @@ package es.iesjuanbosco.practica1alvarodiaz.controller;
 
 import es.iesjuanbosco.practica1alvarodiaz.DTO.IncidenciaRequest;
 import es.iesjuanbosco.practica1alvarodiaz.DTO.IncidenciaResponse;
+import es.iesjuanbosco.practica1alvarodiaz.entity.Estados;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Incidencia;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Usuario;
 import es.iesjuanbosco.practica1alvarodiaz.service.IncidenciaService;
@@ -28,10 +29,11 @@ public class IncidenciaController {
     }
 
     //GET http://localhost:8080/materias
-    @PreAuthorize("hasAnyRole('ADMIN', 'TECNICO')")
     @GetMapping("/incidencias")
-    public List<IncidenciaResponse> findAll() {
-        return incidenciaService.findAll();
+    public List<IncidenciaResponse> findAll(@AuthenticationPrincipal Jwt jwt) {
+        String email = jwt.getSubject();
+        List<String> roles = jwt.getClaimAsStringList("roles");
+        return incidenciaService.findAll(email, roles);
     }
 
     //GET http://localhost:8080/materias/5
@@ -75,5 +77,13 @@ public class IncidenciaController {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.noContent().build();
+    }
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'TECNICO')")
+    @PatchMapping("/incidencias/{id}/estado")
+    public ResponseEntity<Incidencia> modifyRoles(@PathVariable Long id, @RequestBody Estados estado) {
+        return incidenciaService.modifyEstado(id, estado)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

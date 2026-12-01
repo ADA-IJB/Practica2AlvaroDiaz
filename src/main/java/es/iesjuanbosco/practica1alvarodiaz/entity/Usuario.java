@@ -37,9 +37,6 @@ public class Usuario implements UserDetails {
 
     private LocalDateTime fechaUltimaModificacion;
 
-    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL)
-    private DetalleUsuario detalleUsuario;
-
     @JsonIgnore //Al convertir a JSON, no incluir la lista de matrículas para evitar bucles infinitos
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.REMOVE)
     private List<Incidencia> incidencias;

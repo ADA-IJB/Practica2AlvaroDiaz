@@ -3,8 +3,11 @@ package es.iesjuanbosco.practica1alvarodiaz.service;
 import es.iesjuanbosco.practica1alvarodiaz.DTO.IncidenciaRequest;
 import es.iesjuanbosco.practica1alvarodiaz.DTO.IncidenciaResponse;
 import es.iesjuanbosco.practica1alvarodiaz.DTO.UsuarioResponse;
+import es.iesjuanbosco.practica1alvarodiaz.entity.Estados;
 import es.iesjuanbosco.practica1alvarodiaz.entity.Incidencia;
+import es.iesjuanbosco.practica1alvarodiaz.entity.Usuario;
 import es.iesjuanbosco.practica1alvarodiaz.repository.IncidenciasRepository;
+import io.micrometer.observation.ObservationFilter;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,8 +21,10 @@ public class IncidenciaService {
         this.incidenciasRepository = incidenciasRepository;
     }
 
-    public List<IncidenciaResponse> findAll() {
-        return incidenciasRepository.findAll().stream()
+    public List<IncidenciaResponse> findAll(String email, List<String> roles) {
+        return incidenciasRepository.findAll().stream().filter(
+                incidencia -> incidencia.getUsuario().getEmail().equals(email) || roles.contains("ROLE_ADMIN") || roles.contains("ROLE_TECNICO")
+                )
                 .map(incidencia -> IncidenciaResponse.builder()
                         .id(incidencia.getId())
                         .mensajeIncidencia(incidencia.getMensajeIncidencia())
@@ -88,5 +93,12 @@ public class IncidenciaService {
         return incidenciasRepository.findById(id)
                 .map(incidencia -> incidencia.getUsuario().getEmail().equals(email))
                 .orElse(false);
+    }
+
+    public Optional<Incidencia> modifyEstado(Long id, Estados estado) {
+        return incidenciasRepository.findById(id).map(incidencia -> {
+            incidencia.setEstado(estado);
+            return incidenciasRepository.save(incidencia);
+        });
     }
 }

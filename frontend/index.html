@@ -1,102 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reservas de aulas</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Incidencias del centro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Reservas de aulas</h1>
-    <nav>
-      <button class="tab active" data-tab="reservas">Reservas</button>
-      <button class="tab" data-tab="aulas">Aulas</button>
-      <button class="tab" data-tab="profesores">Profesores</button>
-      <button class="tab" data-tab="franjas">Franjas horarias</button>
-    </nav>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Incidencias del centro, inicio">
+      <span class="brand-mark" aria-hidden="true">IC</span>
+      <span>Incidencias<span class="brand-muted"> del centro</span></span>
+    </a>
+    <div class="topbar-actions">
+      <label class="api-field" for="api-url">
+        <span>API</span>
+        <input id="api-url" type="url" value="http://localhost:8080" aria-label="Dirección base de la API">
+      </label>
+      <button id="logout-button" class="button button-outline hidden" type="button">Cerrar sesión</button>
+    </div>
   </header>
 
-  <!-- Mensaje de éxito o de error (lo rellena app.js) -->
-  <div id="mensaje" class="mensaje oculto" role="status"></div>
-
-  <main>
-    <!-- RESERVAS -->
-    <section id="reservas" class="panel">
-      <div class="barra">
-        <h2>Reservas</h2>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GESTIÓN DEL CENTRO</p>
+        <h1>Incidencias, bajo control.</h1>
+        <p class="hero-copy">Registra problemas y consulta su estado desde un mismo lugar.</p>
       </div>
-
-      <form id="form-reserva" class="inline">
-        <h3>Nueva reserva</h3>
-        <label>Fecha <input type="date" name="fechaReserva" required></label>
-        <label>Aula <select name="aula" required></select></label>
-        <label>Profesor <select name="profesor" required></select></label>
-        <label>Franja <select name="franja" required></select></label>
-        <button type="submit" class="primario">Reservar</button>
-      </form>
-
-      <div id="tabla-reservas"></div>
+      <div class="hero-decoration" aria-hidden="true"><span>✓</span></div>
     </section>
 
-    <!-- AULAS -->
-    <section id="aulas" class="panel oculto">
-      <div class="barra">
-        <h2>Aulas</h2>
-        <button id="nuevo-aulas" class="primario">Nueva aula</button>
+    <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
+    <section id="auth-section" class="auth-layout">
+      <div class="panel auth-intro">
+        <p class="eyebrow">ACCESO A LA PLATAFORMA</p>
+        <h2>Bienvenido</h2>
+        <p>Inicia sesión para gestionar tus incidencias. Si todavía no tienes cuenta, puedes registrarte en unos segundos.</p>
+        <div class="secure-note"><span aria-hidden="true">●</span> Acceso protegido mediante JWT</div>
       </div>
 
-      <form id="form-consulta" class="inline">
-        <h3>Consultar un aula</h3>
-        <label>Filtro
-          <select name="filtro">
-            <option value="">Sin filtro</option>
-            <option value="ordenadores-si">Con ordenadores</option>
-            <option value="ordenadores-no">Sin ordenadores</option>
-            <option value="capacidad">Capacidad superior a...</option>
-          </select>
-        </label>
-        <label id="etiqueta-capacidad" class="oculto">Alumnos <input type="number" name="capacidad" min="0"></label>
-        <button type="submit" class="primario">Consultar</button>
-      </form>
-      <p id="resultado-consulta" class="resultado oculto"></p>
-
-      <div id="tabla-aulas"></div>
-    </section>
-
-    <!-- PROFESORES -->
-    <section id="profesores" class="panel oculto">
-      <div class="barra">
-        <h2>Profesores</h2>
-        <button id="nuevo-profesores" class="primario">Nuevo profesor</button>
+      <div class="panel auth-forms">
+        <div class="tab-list" role="tablist" aria-label="Acceso o registro">
+          <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Iniciar sesión</button>
+          <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Crear cuenta</button>
+        </div>
+        <form id="login-panel" class="form-grid" role="tabpanel" aria-labelledby="login-tab">
+          <label class="field full"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field full"><span>Contraseña</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary full" type="submit">Entrar <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-panel" class="form-grid hidden" role="tabpanel" aria-labelledby="register-tab">
+          <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" required></label>
+          <label class="field"><span>Apellidos</span><input name="apellidos" autocomplete="family-name"></label>
+          <label class="field full"><span>Correo electrónico</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="field"><span>Fecha de nacimiento <small>(opcional)</small></span><input name="fechaNacimiento" type="date"></label>
+          <label class="field"><span>Contraseña <small>(mín. 4 caracteres)</small></span><input name="password" type="password" minlength="4" autocomplete="new-password" required></label>
+          <p class="form-hint full">Las cuentas nuevas se crean con el rol básico. Los roles privilegiados solo los asigna un administrador.</p>
+          <button class="button button-primary full" type="submit">Crear cuenta <span aria-hidden="true">→</span></button>
+        </form>
       </div>
-      <div id="tabla-profesores"></div>
     </section>
 
-    <!-- FRANJAS HORARIAS -->
-    <section id="franjas" class="panel oculto">
-      <div class="barra">
-        <h2>Franjas horarias</h2>
-        <button id="nuevo-franjas" class="primario">Nueva franja</button>
+    <section id="app-section" class="hidden">
+      <div class="welcome-row">
+        <div>
+          <p class="eyebrow">TU ESPACIO</p>
+          <h2>Hola, <span id="user-name">usuario</span></h2>
+        </div>
+        <span id="role-badge" class="role-badge"></span>
       </div>
-      <div id="tabla-franjas"></div>
+
+      <div class="dashboard-grid">
+        <section class="panel create-panel">
+          <div class="panel-heading">
+            <div class="icon-tile" aria-hidden="true">＋</div>
+            <div><h3>Nueva incidencia</h3><p>Cuéntanos qué ha ocurrido.</p></div>
+          </div>
+          <form id="incident-form" class="form-grid">
+            <label class="field full"><span>Mensaje Incidencia</span><textarea name="mensajeIncidencia" maxlength="255" rows="4" placeholder="Añade los detalles que puedan ayudar..." required></textarea></label>
+            <label class="field full"><span>Estado</span><textarea name="estado" maxlength="255" rows="4" placeholder="Añade los detalles que puedan ayudar..." required></textarea></label>
+            <button class="button button-primary full" type="submit">Enviar incidencia <span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section class="panel incidents-panel">
+          <div class="panel-heading list-heading">
+            <div>
+              <p class="eyebrow">SEGUIMIENTO</p>
+              <h3>Incidencias</h3>
+              <p id="incidents-description">Tus incidencias aparecerán aquí.</p>
+            </div>
+            <button id="refresh-button" class="button button-outline button-small" type="button" aria-label="Actualizar incidencias">↻ <span>Actualizar</span></button>
+          </div>
+          <div id="incidents-list" class="incidents-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section id="admin-panel" class="panel admin-panel hidden">
+        <div class="panel-heading list-heading">
+          <div>
+            <p class="eyebrow">ADMINISTRACIÓN</p>
+            <h3>Usuarios y roles</h3>
+            <p>Solo un administrador puede consultar usuarios y cambiar sus roles.</p>
+          </div>
+          <button id="refresh-users-button" class="button button-outline button-small" type="button">↻ <span>Actualizar</span></button>
+        </div>
+        <div id="users-list" class="users-list"></div>
+      </section>
     </section>
+    <footer>Las comprobaciones de permisos siempre se realizan en la API.</footer>
   </main>
-
-  <!-- Diálogo genérico para crear y editar aulas, profesores y franjas -->
-  <dialog id="dialogo">
-    <form id="form-dialogo">
-      <h3 id="dialogo-titulo"></h3>
-      <div id="dialogo-campos"></div>
-      <div class="acciones">
-        <button type="button" id="dialogo-cancelar">Cancelar</button>
-        <button type="submit" class="primario">Guardar</button>
-      </div>
-    </form>
-  </dialog>
-
-  <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>
