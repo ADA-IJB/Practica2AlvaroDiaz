@@ -40,9 +40,7 @@ public class SecurityConfig {
                 // Define qué rutas son públicas y cuáles requieren autenticación
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/auth/**").permitAll()  // /auth/login y /auth/register son públicos
-                        .requestMatchers(HttpMethod.GET, "/incidencias/**").authenticated()
                         .requestMatchers(HttpMethod.POST, "/incidencias/**").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/incidencias/**").hasAnyRole("ADMIN", "TECNICO")
                         .requestMatchers(HttpMethod.PUT, "/incidencias/**").hasAnyRole("ADMIN", "TECNICO")
                         .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")

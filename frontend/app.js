@@ -259,7 +259,7 @@ async function loadIncident(id) {
   try {
 
     const incident = await api(`/incidencias/${encodeURIComponent(id)}`);
-    showNotice(`Incidencia #${incident.id}:\nEstado: ${incident.estado}\nAutor: ${incident.user?.email || "No indicado"}`, "success");
+    showNotice(`Incidencia #${incident.id}:\nEstado: ${incident.estado}\nAutor: ${incident.emailUsuario || "No indicado"}`, "success");
   } catch (error) {
     showNotice(error.message);
   }
