@@ -1,0 +1,46 @@
+# Blueprint de Render: base de datos PostgreSQL, API Spring Boot (Docker) y frontend estático.
+# En Render: New > Blueprint > selecciona este repositorio.
+databases:
+  - name: incidencias-db
+    plan: free
+    databaseName: incidencias
+    user: incidencias
+
+services:
+  - type: web
+    name: incidencias-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: incidencias-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: incidencias-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: incidencias-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: incidencias-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: incidencias-db
+          property: password
+      # Pon aquí la URL del frontend cuando la conozcas para limitar CORS (por defecto, cualquiera)
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://incidencias-front.onrender.com
+
+  - type: web
+    name: incidencias-front
+    runtime: static
+    buildCommand: echo "Sin build"
+    staticPublishPath: ./frontend

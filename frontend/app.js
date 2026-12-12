@@ -1,5 +1,12 @@
 "use strict";
 
+// En local se usa el backend de la máquina; desplegado, el de Render.
+// Si Render asigna otra URL a la API (servicio matriculas-api), cámbiala aquí.
+const API_URL_PRODUCCION = "https://incidencias-api.onrender.com";
+
+const esLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
+const API_URL = esLocal ? "http://localhost:8080" : API_URL_PRODUCCION;
+
 const TOKEN_KEY = "incidencias.jwt";
 const API_KEY = "incidencias.apiUrl";
 const apiInput = document.querySelector("#api-url");
@@ -63,7 +70,7 @@ function describeError(status, body) {
 }
 
 async function api(path, options = {}) {
-  const baseUrl = (apiInput.value.trim() || "http://localhost:8080").replace(/\/+$/, "");
+  const baseUrl = (apiInput.value.trim() || API_URL).replace(/\/+$/, "");
   const headers = { Accept: "application/json", ...options.headers };
   if (state.token && options.auth !== false) headers.Authorization = `Bearer ${state.token}`;
   if (options.body !== undefined && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
