@@ -5,7 +5,7 @@
 const API_URL_PRODUCCION = "https://practica2alvarodiaz.onrender.com";
 
 const esLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-const API_URL = esLocal ? "http://localhost:8080" : API_URL_PRODUCCION;
+const API_URL = "https://practica2alvarodiaz.onrender.com";
 
 const TOKEN_KEY = "incidencias.jwt";
 const API_KEY = "incidencias.apiUrl";
