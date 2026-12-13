@@ -2,10 +2,10 @@
 
 // En local se usa el backend de la máquina; desplegado, el de Render.
 // Si Render asigna otra URL a la API (servicio matriculas-api), cámbiala aquí.
-const API_URL_PRODUCCION = "https://practica2alvarodiaz.onrender.com";
+const API_URL_PRODUCCION = "https://incidencias-front.onrender.com";
 
 const esLocal = ["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-const API_URL = "https://practica2alvarodiaz.onrender.com";
+const API_URL = API_URL_PRODUCCION;
 
 const TOKEN_KEY = "incidencias.jwt";
 const API_KEY = "incidencias.apiUrl";
