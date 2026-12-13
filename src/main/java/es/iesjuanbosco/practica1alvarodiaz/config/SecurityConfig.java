@@ -39,14 +39,14 @@ public class SecurityConfig {
                 // Configurar autorización de peticiones HTTP
                 // Define qué rutas son públicas y cuáles requieren autenticación
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll()  // /auth/login y /auth/register son públicos
-                        .requestMatchers(HttpMethod.POST, "/incidencias/**").authenticated()
-                        .requestMatchers(HttpMethod.PUT, "/incidencias/**").hasAnyRole("ADMIN", "TECNICO")
-                        .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")
-                        .requestMatchers("/usuarios/**").hasRole("ADMIN")
+//                        .requestMatchers("/auth/**").permitAll()  // /auth/login y /auth/register son públicos
+//                        .requestMatchers(HttpMethod.POST, "/incidencias/**").authenticated()
+//                        .requestMatchers(HttpMethod.PUT, "/incidencias/**").hasAnyRole("ADMIN", "TECNICO")
+//                        .requestMatchers(HttpMethod.DELETE, "/incidencias/**").hasRole("ADMIN")
+//                        .requestMatchers("/usuarios/**").hasRole("ADMIN")
 //                        .requestMatchers(HttpMethod.PUT, "/usuarios/**").hasRole("ADMIN")
 //                        .requestMatchers(HttpMethod.GET, "/usuarios/**").hasRole("ADMIN")
-                        .anyRequest().authenticated()              // Todas las demás rutas requieren autenticación
+                        .anyRequest().permitAll()           // Todas las demás rutas requieren autenticación
                 )
 
                 // Configurar validación automática de tokens JWT
