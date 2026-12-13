@@ -37,7 +37,7 @@ services:
           property: password
       # Pon aquí la URL del frontend cuando la conozcas para limitar CORS (por defecto, cualquiera)
       - key: CORS_ALLOWED_ORIGINS
-        value: https://practica2alvarodiaz.onrender.com
+        value: ./frontend
 
   - type: web
     name: incidencias-front
